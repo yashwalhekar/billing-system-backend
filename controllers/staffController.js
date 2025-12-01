@@ -3,9 +3,10 @@ import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
 
 export const createStaff = async (req, res) => {
   try {
-    const { firstName, lastName, phone, email, role, address } = req.body;
+    const { first_name, last_name, phone, password, email, role, address } =
+      req.body;
 
-    if (!firstName || !lastName || !phone || !role)
+    if (!first_name || !last_name || !phone || !role || !password)
       return res.status(400).json({ message: "Required fields missing" });
 
     const exists = await Staff.findOne({ phone });
@@ -19,12 +20,14 @@ export const createStaff = async (req, res) => {
     }
 
     const staff = await Staff.create({
-      firstName,
-      lastName,
+      first_name,
+      last_name,
       phone,
+      password,
       email,
       address,
       role,
+
       photo: photoUrl,
     });
 
@@ -33,7 +36,7 @@ export const createStaff = async (req, res) => {
       staff,
     });
   } catch (error) {
-    console.error("Staff create error:", error);
+    console.error("Staff create error:", error.message);
     res.status(500).json({ message: "Server Error", error: error.message });
   }
 };
