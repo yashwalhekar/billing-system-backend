@@ -21,7 +21,7 @@ app.use(
 );
 
 app.use(express.json());
-seedAdmin();
+// seedAdmin();
 // API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/tables", tableRoutes);

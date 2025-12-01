@@ -1,10 +1,10 @@
 import express from "express";
 import {
   registerUser,
-  loginUser,
   logoutUser,
+  loginUser,
+  createAdminUser,
 } from "../controllers/authController.js";
-import { createAdminUser } from "../controllers/userController.js";
 
 const router = express.Router();
 
